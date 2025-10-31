@@ -6,6 +6,23 @@ class BankAccount
  public:
  BankAccount(std::string newOwner,int newBalance){owner=newOwner;balance=newBalance;}
 
+//Додати метод нарахування відсотків.
+void applyInterest(int v)
+{
+    if (v > 0)
+      {
+          int interestAmount = (balance * v) / 100;
+
+          if (interestAmount > 0) 
+          {
+              balance += interestAmount;
+              std::cout << "Нараховано відсотки: " << interestAmount << ". Новий баланс: " << balance << std::endl;
+          } else {
+              std::cout << "Сума відсотків занадто мала для нарахування." << std::endl;
+          }
+      }
+}
+
  void deposit(int newBalance)
  {
      balance += newBalance;
@@ -89,6 +106,7 @@ int main()
   <<"3: Показати баланс рахунку.\n"
   <<"4: Внести кошти.\n"
   <<"5: Зняти кошти.\n"
+  <<"6: Нарахувати відсотки.\n"
   <<"0: Вихід-\n";
   std::cin>>v;
 
@@ -178,6 +196,27 @@ int main()
     }
     break;
    }
+  case 6:
+  {
+    std::string ownerName;
+    int v;
+    std::cout << "  [5. Зняття коштів]\n";
+    std::cout << "  Введіть ім'я власника: ";
+    std::cin>>ownerName;
+
+    BankAccount* acc = myBank.getAccount(ownerName);
+    if (acc != nullptr) {
+      std::cout << "  Поточний баланс: " << acc->getBalance() << "\n";
+      std::cout << "  Введіть відсоток для нарахування: ";
+      std::cin >> v;
+
+        acc->applyInterest(v);
+    } else {
+       std::cout << "  -> Рахунок для '" << ownerName << "' НЕ знайдено.\n";
+    }
+
+    break;
+  }
 
    default:
    return 0;
